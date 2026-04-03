@@ -1,0 +1,9 @@
+def palindrome_recur(ch):
+    ch=ch.upper()
+    if len(ch)<= 1:
+        return True
+    if ch[0]!=ch[-1]: return False
+       
+    else: return palindrome_recur(ch[1:-1])
+        
+print(palindrome_recur('ellope'))

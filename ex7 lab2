@@ -1,0 +1,9 @@
+def  list(n,l=[]):
+    if n==9:
+        return l+[9]
+    else :
+        x=(n/10)+10+n//10
+        l=l+[n,x]
+        return  list(abs (n-x),l)
+
+            

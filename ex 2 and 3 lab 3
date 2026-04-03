@@ -1,0 +1,90 @@
+#ex2
+def inputstring():
+    while True:
+        ch=input("enter a string(lowercase and string only):")
+        if all(c.islower() or c ==' ' for c in ch) and len(ch) > 0:
+            return ch
+def inputkey() :
+    while True:
+        key = input("enter the encryption key (lowercase only):")
+        if key.islower() and key.isalpha():
+            return key
+def createlM(ch , key):
+    n = len(key)
+    while len(ch) % n !=0:
+        ch +=" "
+    return [list(ch[i:i+n]) for i in range(0,len(ch),n)]
+def Encrypt(ch,key):
+    lm = createlM(ch,key)
+    ch1 = ""
+    for sublist in lm:
+        for i in range(len(sublist)):
+            ch1 +=sublist[i] + key[i]
+    return ch1
+def decrypt(ch1,key):
+    original =" "
+    for i in range(0, len(ch1),2):
+        original += ch1[i]
+    return original.rstrip()
+
+
+
+if__name__=="__main__":
+    ch_input = inputsring()
+    key_input = inputkey()
+    encrypted = encrypt(ch_input, key_input)
+    decrypted = decrypted(encrypted, key_input)
+    print(f"encrypted: {encrypted}")
+    print(f"decryptrd: {decrypted}")
+
+#ex3
+def InputnbAbnnes():
+    while True:
+        try:
+           n = int(input("enter number of subscribers (n>100):"))
+           if n > 100: return n
+        except ValueError:
+            pass
+def FilllisteID(n):
+    lm = []
+    while len(lm) < n:
+        user_id = input(f"enter ID {len(lm)+1}  (letters and digits):")
+        if user_id.isalnum() and user_id in lm:
+            lm.append(user_id)
+    return lm
+def promocode(user_id):
+    digits =[int(c) for c in user_id[::-1] if c.digit()]
+    if not digits:
+        return 0
+    total_promo = 0
+    for i in range(len(digits)):
+        total_promo += sum(digits[i:])
+    return total_promo
+def filllistecode(lm):
+    return [promocode(uid) for uid in lm]
+def displaywinnerID(lm,lc):
+    max_code =max(lc)
+    print(f"the winning promotion code is: {max_code}")
+    print("winner ID(s):")
+    for i in range(len(lc)):
+        if lc[i] == max_code:
+            print(f"-{lm[i]}")
+ if__name__ == "__main__":
+    n =InputnbAbnnes()
+    list_id =filllistecode(list_id)
+    displaywinnerID(list_id, list_code)
+#ex1
+
+ while True:
+  ch=input("enter string")
+  if '  ' not in ch : continue 
+  ch1=ch.replace(' ','')
+  if ch1.isalpha() and ch1.isupper() : return(ch)
+def different(ch):
+     T=tuple()
+     for c in ch:
+       if c not in T and c !=' ': T+=(c,)
+     return(T)
+
+
+

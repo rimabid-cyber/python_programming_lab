@@ -1,0 +1,21 @@
+def input_number ():
+    while 1:
+      try:
+         n=int(input("give number"))
+         if n>0 and n %2 == 0:
+            return n
+      except:continue 
+
+   
+
+
+
+n=input_number()
+from random import randint
+import random
+def filllist(n):
+    l=[]
+    for i in range(n):
+      x=randint(0,1)
+      l.append(x)
+    return l 
